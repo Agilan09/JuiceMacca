@@ -238,4 +238,3 @@ async function fetchReport() {
         summary.innerText = "❌ Failed to load data. Check Apps Script.";
     }
 }
-
