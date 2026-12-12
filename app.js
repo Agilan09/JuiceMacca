@@ -1,5 +1,5 @@
 const API_URL = 'https://script.google.com/macros/s/AKfycbwFtl7SeEic924SWdUKhhS-cLS4bt4A-CZ9yneWqZxQsWTCDJ2YztUEw6zew7GJ24cW4A/exec';
-const API_URL_2 = 'https://script.google.com/macros/s/AKfycbyOVwaikbOCI7QMhVlCdJDfpPhSu9XjTZUCcYfj6pTggcMgaV_p2nKnyOvD33ZGPPLQQw/exec';
+const API_URL_2 = 'https://script.google.com/macros/s/AKfycbyUnA5tgjts8UAiF4ZYahtoQuOJ2JwyiwMyga8GYHr488FCIqqMS5q2aASSUMsf-gf02A/exec';
 
 const drinks = [
 
