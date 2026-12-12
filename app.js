@@ -183,6 +183,7 @@ async function submitOrder() {
 async function fetchReport() {
     const selectedDate = new Date(document.getElementById('reportDate').value).toLocaleDateString();
     summary.innerHTML = "⏳ Loading report...";
+    const summary = document.getElementById('summary');
     
     try {
         const response = await fetch(API_URL_2);
