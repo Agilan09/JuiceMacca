@@ -231,7 +231,7 @@ async function loadMonthlySalesChart() {
             const saleDate = String(row[0]);
             const month = saleDate.substring(0, 7);
 
-            const quantity = Number(row[4]) || 0;
+            const quantity = Number(row[5]) || 0;
 
             if (month.length === 7) {
                 monthlySales[month] =
