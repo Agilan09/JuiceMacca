@@ -196,7 +196,7 @@ async function fetchReport() {
         allSales.forEach(row => {
             const saleDate = new Date(row[0]).toLocaleDateString();
             if (saleDate === selectedDate) {
-                dailyTotal += row[4];
+                dailyTotal += row[5];
                 itemCounts[row[2]] = (itemCounts[row[2]] || 0) + row[6];
             }
         });
