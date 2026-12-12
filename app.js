@@ -4,7 +4,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwFtl7SeEic924SWdUKhhS-
 const drinks = [
 
 // Coconut Series
-    { id: 1, name: 'Original Coco', price: 5.00, category: 'coconut' },
+    { id: 1, name: 'Original Coco', price: 6.00, category: 'coconut' },
     { id: 2, name: 'Passion Coco', price: 6.00, category: 'coconut' },
     { id: 3, name: 'Melon Coco', price: 6.00, category: 'coconut' },
     { id: 4, name: 'Kiwi Coco', price: 6.00, category: 'coconut' },
