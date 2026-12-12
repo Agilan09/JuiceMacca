@@ -174,6 +174,7 @@ async function submitOrder() {
     } catch (e) {
         summary.innerText = "❌ Error! Try again.";
     }
+    await loadMonthlySalesChart();
 }
 
 
@@ -321,3 +322,7 @@ async function loadMonthlySalesChart() {
 document.addEventListener("DOMContentLoaded", () => {
     loadMonthlySalesChart();
 });
+
+setInterval(() => {
+    loadMonthlySalesChart();
+}, 60000);
