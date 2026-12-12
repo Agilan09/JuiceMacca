@@ -238,3 +238,116 @@ async function fetchReport() {
         summary.innerText = "❌ Failed to load data. Check Apps Script.";
     }
 }
+
+
+
+let monthlyChart = null;
+
+async function loadMonthlySalesChart() {
+    try {
+        const response = await fetch(API_URL_2);
+
+        if (!response.ok) {
+            throw new Error("Could not load sales data");
+        }
+
+        const allSales = await response.json();
+
+        // Calculate total drinks sold per month
+        const monthlySales = {};
+
+        allSales.forEach(row => {
+            const saleDate = String(row[0]);
+            const month = saleDate.substring(0, 7);
+
+            const quantity = Number(row[4]) || 0;
+
+            if (month.length === 7) {
+                monthlySales[month] =
+                    (monthlySales[month] || 0) + quantity;
+            }
+        });
+
+        // Sort months chronologically
+        const months = Object.keys(monthlySales).sort();
+
+        const labels = months.map(month => {
+            const [year, monthNumber] = month.split("-");
+            return new Date(
+                Number(year),
+                Number(monthNumber) - 1
+            ).toLocaleDateString("en-MY", {
+                month: "short",
+                year: "numeric"
+            });
+        });
+
+        const values = months.map(month => monthlySales[month]);
+
+        const ctx = document
+            .getElementById("monthlySalesChart")
+            .getContext("2d");
+
+        // Remove previous chart before updating
+        if (monthlyChart) {
+            monthlyChart.destroy();
+        }
+
+        monthlyChart = new Chart(ctx, {
+            type: "bar",
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: "Drinks Sold",
+                    data: values,
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    title: {
+                        display: true,
+                        text: "Number of Drinks Sold per Month"
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: "Number of Drinks Sold"
+                        },
+                        ticks: {
+                            precision: 0
+                        }
+                    },
+
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Month"
+                        }
+                    }
+                }
+            }
+        });
+
+    } catch (error) {
+        console.error("Monthly chart error:", error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadMonthlySalesChart();
+});
