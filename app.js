@@ -196,7 +196,7 @@ async function fetchReport() {
         allSales.forEach(row => {
             const saleDate = new Date(row[0]).toLocaleDateString();
             if (saleDate === selectedDate) {
-                dailyTotal += row[5];
+                dailyTotal += row[6];
                 itemCounts[row[2]] = (itemCounts[row[2]] || 0) + row[4];
             }
         });
@@ -231,7 +231,7 @@ async function loadMonthlySalesChart() {
             const saleDate = String(row[0]);
             const month = saleDate.substring(0, 7);
 
-            const quantity = Number(row[6]) || 0;
+            const quantity = Number(row[5]) || 0;
 
             if (month.length === 7) {
                 monthlySales[month] =
