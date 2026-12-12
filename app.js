@@ -185,7 +185,7 @@ async function fetchReport() {
     summary.innerHTML = "⏳ Loading report...";
     
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL_2);
         const allSales = await response.json();
 
         let dailyTotal = 0;
