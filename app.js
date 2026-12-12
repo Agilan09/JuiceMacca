@@ -317,3 +317,7 @@ async function loadMonthlySalesChart() {
         console.error("Monthly chart error:", error);
     }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadMonthlySalesChart();
+});
