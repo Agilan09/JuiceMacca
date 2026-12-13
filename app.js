@@ -241,6 +241,7 @@ async function fetchReport() {
 
 
 
+
 let monthlyChart = null;
 
 async function loadMonthlySalesChart() {
@@ -253,7 +254,11 @@ async function loadMonthlySalesChart() {
 
         const allSales = await response.json();
 
-        // Calculate total drinks sold per month
+        if (!Array.isArray(allSales)) {
+            throw new Error("Invalid sales data returned by Apps Script");
+        }
+
+        // Calculate monthly revenue
         const monthlySales = {};
 
         allSales.forEach(row => {
@@ -262,7 +267,7 @@ async function loadMonthlySalesChart() {
 
             const revenue = Number(row[5]) || 0;
 
-            if (month.length === 7) {
+            if (/^\d{4}-\d{2}$/.test(month)) {
                 monthlySales[month] =
                     (monthlySales[month] || 0) + revenue;
             }
@@ -273,6 +278,7 @@ async function loadMonthlySalesChart() {
 
         const labels = months.map(month => {
             const [year, monthNumber] = month.split("-");
+
             return new Date(
                 Number(year),
                 Number(monthNumber) - 1
@@ -284,15 +290,35 @@ async function loadMonthlySalesChart() {
 
         const values = months.map(month => monthlySales[month]);
 
-        const ctx = document
-            .getElementById("monthlySalesChart")
-            .getContext("2d");
+        // Calculate total revenue
+        const totalRevenue = values.reduce(
+            (sum, value) => sum + value, 0
+        );
 
-        // Remove previous chart before updating
+        // Display total revenue
+        const totalSalesElement =
+            document.getElementById("totalSales");
+
+        if (totalSalesElement) {
+            totalSalesElement.innerText =
+                `RM ${totalRevenue.toFixed(2)}`;
+        }
+
+        const canvas =
+            document.getElementById("monthlySalesChart");
+
+        if (!canvas) {
+            throw new Error("Monthly sales chart canvas not found");
+        }
+
+        const ctx = canvas.getContext("2d");
+
+        // Remove previous chart
         if (monthlyChart) {
             monthlyChart.destroy();
         }
 
+        // Create revenue chart
         monthlyChart = new Chart(ctx, {
             type: "bar",
 
@@ -300,7 +326,7 @@ async function loadMonthlySalesChart() {
                 labels: labels,
 
                 datasets: [{
-                    label: "Drinks Sold",
+                    label: "Monthly Revenue (RM)",
                     data: values,
                     borderWidth: 1,
                     borderRadius: 6
@@ -315,21 +341,35 @@ async function loadMonthlySalesChart() {
                     legend: {
                         display: true
                     },
+
                     title: {
                         display: true,
-                        text: "Number of Drinks Sold per Month"
+                        text: "Monthly Sales Revenue (RM)"
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return "Revenue: RM " +
+                                    context.parsed.y.toFixed(2);
+                            }
+                        }
                     }
                 },
 
                 scales: {
                     y: {
                         beginAtZero: true,
+
                         title: {
                             display: true,
-                            text: "Number of Drinks Sold"
+                            text: "Revenue (RM)"
                         },
+
                         ticks: {
-                            precision: 0
+                            callback: function(value) {
+                                return "RM " + value;
+                            }
                         }
                     },
 
