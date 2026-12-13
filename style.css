@@ -100,3 +100,14 @@ input, select { padding: 10px; font-size: 16px; border-radius: 5px; border: 1px 
     color: #F7B267;
     font-size: 32px;
 }
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    min-height: 300px;
+    background: #FFFDF7;
+    padding: 15px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}

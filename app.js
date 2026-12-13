@@ -317,7 +317,9 @@ async function loadMonthlySalesChart() {
         if (monthlyChart) {
             monthlyChart.destroy();
         }
-
+        console.log("Chart.js version:", Chart.version);
+        console.log("Monthly labels:", labels);
+        console.log("Monthly revenue:", values);
         // Create revenue chart
         monthlyChart = new Chart(ctx, {
             type: "bar",
