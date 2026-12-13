@@ -260,11 +260,11 @@ async function loadMonthlySalesChart() {
             const saleDate = String(row[0]);
             const month = saleDate.substring(0, 7);
 
-            const quantity = Number(row[6]) || 0;
+            const revenue = Number(row[5]) || 0;
 
             if (month.length === 7) {
                 monthlySales[month] =
-                    (monthlySales[month] || 0) + quantity;
+                    (monthlySales[month] || 0) + revenue;
             }
         });
 
